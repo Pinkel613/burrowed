@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burrowed - prototype</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  /* look B: warm cream page, an indigo hero with the burrow drawn in it and a strip of soil */
+  :root { --bg: #FAF3E6; --card: #FFFDF8; --cobalt: #2C3794; --navy: #1B2262; --line: #ECE4D6; --ink: #1B1F4B; }
+  body { display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 28px; background: var(--bg); }
+  .hero { position: relative; isolation: isolate; overflow: hidden; border-radius: 26px; padding: 28px 30px 44px; background: linear-gradient(172deg, #2C3794 0%, #222B76 60%, #1B2262 100%); color: #FFF0D2; }
+  .hero .art { position: absolute; inset: 0; z-index: -1; } .hero .art svg { width: 100%; height: 100%; display: block; }
+  .hero .soil { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 26px; }
+  .hero .lead { color: #FFF0D2; opacity: .9; }
+  .mark { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+  .who { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; font-size: 13px; font-weight: 700; }
+  .who::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .wrap { max-width: 900px; width: 100%; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  h1 { font-size: 34px; margin: 0; letter-spacing: -.5px; }
+  .lead { color: var(--slate); line-height: 1.55; font-size: 16px; margin: 8px 0 0; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 26px 0; }
+  a.card { background: var(--card); border-radius: 18px; padding: 22px; text-decoration: none; color: var(--ink); display: block; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+  a.card:hover { border-color: var(--cobalt); }
+  a.card.later { opacity: .7; }
+  a.card h2 { margin: 12px 0 4px; font-size: 20px; }
+  a.card p { color: var(--slate); margin: 0; line-height: 1.45; font-size: 14.5px; }
+  .pill { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+  .box { background: var(--bg); border-radius: 18px; padding: 6px 24px 18px; }
+  .box h3 { margin: 16px 0 6px; }
+  ol { line-height: 1.75; padding-left: 20px; margin: 6px 0; }
+  small { color: var(--slate); }
+  .sec { margin: 28px 0 0; font-family: var(--display); font-size: 22px; }
+  .sub { color: #5F6573; margin: 4px 0 0; line-height: 1.5; font-size: 15px; }
+  .warn { color: var(--burnt); font-weight: 600; }
+  .tests { margin: 10px 0 0; line-height: 1.9; } .tests a { font-weight: 700; color: var(--cobalt); }
+  .sec + .sub + .cards, .sec + .cards { margin-top: 14px; }
+  .cards.three { grid-template-columns: repeat(3, 1fr); }
+  a.story-card { display: flex; flex-direction: column; border-top: 5px solid var(--cobalt); }
+  a.story-card.admin { border-top-color: var(--tangerine); }
+  a.story-card p { flex: 1; }
+  .start { margin-top: 16px; padding: 12px 16px; border-radius: 14px; text-align: center; font: 700 15.5px var(--display); --stone: var(--cobalt); }
+  .admin .start { --stone: var(--butter); --stone-ink: #4A2E00; }
+  @media (max-width: 760px) { .cards, .cards.three { grid-template-columns: 1fr; } body { padding: 16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><div class="art" id="art" aria-hidden="true"></div><div class="brand"><span id="icon"></span><div><h1 id="word" style="line-height:0">Burrowed</h1>
+  <p class="lead">Lend, swap, sell and give between neighbours. A community app that replaces a busy WhatsApp group, so posts don’t get buried and the admin’s job is lighter.</p></div></div>
+  <svg class="soil" viewBox="0 0 900 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 V9 C70 1 140 1 210 7 C280 14 350 16 430 9 C510 2 580 1 650 7 C720 14 800 14 900 6 V26 Z" fill="#8A5A35"/><path d="M0 26 V15 C70 7 140 7 210 13 C280 20 350 22 430 15 C510 8 580 7 650 13 C720 20 800 20 900 12 V26 Z" fill="var(--bg)"/></svg></div>
+  <h2 class="sec" id="storyTitle">Follow the story</h2>
+  <p class="sub">New here? Choose a story. Pop-ups in the app show you what to tap, step by step. <span class="warn">Starting a story resets the demo data.</span></p>
+  <div class="cards three" role="group" aria-labelledby="storyTitle">
+    <a class="card story-card" href="customer/index.html#story=aaron">
+      <span class="mark" id="markAaron"></span>
+      <h2>Aaron, member</h2><p>Phone app. Join a group of neighbours and borrow a drill. 9 steps.</p><span class="stone start">Start Aaron’s story</span></a>
+    <a class="card story-card admin" href="customer/index.html#story=john">
+      <span class="mark" id="markJohn"></span>
+      <h2>John, admin</h2><p>Phone app. Look after a group from your phone. 5 steps.</p><span class="stone start">Start on the phone</span></a>
+    <a class="card story-card admin" href="manager/index.html#story=console">
+      <span class="mark" id="markJohnDesk"></span>
+      <h2>John, admin</h2><p>Desktop console. Look after your groups from a computer. 5 steps.</p><span class="stone start">Start on the desktop</span></a>
+  </div>
+  <h2 class="sec">Explore freely</h2>
+  <div class="cards">
+    <a class="card" href="customer/index.html" target="_blank">
+      <span class="mark" id="markPhone"></span>
+      <h2>Phone app</h2><p>Members and admins. Home, Communities (chats), + Post, Profile. Admin tools show only in communities you run. 390 × 844.</p>
+      <span class="who" style="color:var(--cobalt)">Users: Aaron (member) · John (admin)</span></a>
+    <a class="card" href="manager/index.html" target="_blank">
+      <span class="mark" id="markConsole"></span>
+      <h2>Desktop admin console</h2><p>Admins only. Every community you run on one screen: reports, loans, members, posts and badges, settings. 1440 × 900. Open it next to the phone app: they share the same data.</p>
+      <span class="who" style="color:#9A6A00">User: John (admin)</span></a>
+  </div>
+  <div class="box">
+    <h3>Demo story: “The drill”</h3>
+    <ol>
+      <li><b>Aaron</b> (new in Givat Shmuel) joins a community from the suggestions in <b>Communities</b>.</li>
+      <li>He finds Melanie’s drill on <b>Home</b> and asks to borrow it. A private chat opens.</li>
+      <li><b>Melanie</b> accepts and hands it over. A <b>condition record</b> is saved; Aaron checks it matches.</li>
+      <li>In the group chat, Aaron <b>reports</b> an offensive joke privately.</li>
+      <li><b>John</b> (admin) handles it in the yellow <b>Admin</b> tab: a private word, then a group reminder with no names.</li>
+      <li>The battery dies. The record shows it was already weak, so it isn’t Aaron’s fault.</li>
+      <li>Skip past the due day: reminders, then a private nudge. Melanie gets it back; they rate each other.</li>
+    </ol>
+    <small>The <b>demo controls</b> (bottom right of the phone page) switch between Aaron, Melanie and John, move the clock, and show the next step of the story. They are not part of the product. Best in Chrome or Edge.</small>
+  </div>
+  <div class="box">
+    <h3>Run a user test</h3>
+    <p class="sub">For the person running the test. The tester sees only the task, with no hints; the time and taps are saved for you. <span class="warn">Starting a test resets the demo data.</span></p>
+    <p class="tests"><a href="customer/index.html#test=member">Member, on the phone</a> · <a href="customer/index.html#test=phone">Admin, on the phone</a> · <a href="manager/index.html#test=console">Admin, on the desktop</a></p>
+  </div>
+</div>
+<script src="shared/mole.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  $('icon').innerHTML = Burrowed.icon({ size: 96 });
+  $('word').innerHTML = Burrowed.wordmark({ height: 52, mole: 'hole', color: '#FFF0D2' });
+  $('art').innerHTML = Burrowed.burrow({ wide: true });
+  $('markAaron').innerHTML = Burrowed.avatar('#2563EB', 48, 'Aaron');
+  $('markJohn').innerHTML = $('markJohnDesk').innerHTML = Burrowed.avatar('#1E3A8A', 48, 'John');
+  $('markPhone').innerHTML = Burrowed.mole({ size: 48, pose: 'hello', still: true });
+  $('markConsole').innerHTML = Burrowed.mole({ size: 48, pose: 'admin', still: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* User test mode (shared/usertest.js). Not part of the product. */
+.test-on .demo-bar { display: none !important; }
+.ut, .ut-card { --t: #2C3794; font: 15.5px/1.45 var(--font); color: #1B1F4B; }
+.test-admin .ut, .test-admin .ut-card { --t: #9A3412; }
+.ut[hidden], .ut-card[hidden] { display: none; }
+.ut { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(27,34,98,.72); }
+.ut-box { width: 440px; max-width: 100%; max-height: 100%; overflow: auto; padding: 26px 28px 18px; background: #FFFDF8; border-radius: 24px; text-align: center; box-shadow: 0 18px 50px rgba(11,26,74,.4); }
+.ut-box.wide { width: 860px; text-align: left; }
+.ut h1 { font: 700 26px var(--display); margin: 4px 0 8px; }
+.ut p, .ut-card p { margin: 0 0 14px; }
+.ut-say { font-size: 20px; line-height: 1.4; font-weight: 600; }
+.ut .ut-small, .ut-card .ut-small { font-size: 14px; color: #5F6573; }
+.ut-n { display: flex; justify-content: space-between; align-items: center; color: var(--t); font-family: var(--display); }
+.ut .ut-n { justify-content: center; margin-bottom: 8px; }
+.ut-btn { --stone: #2C3794; min-height: 44px; padding: 11px 22px; border-radius: 14px; font: 700 15.5px var(--display); }
+.ut-link { border: 0; background: none; color: #5F6573; font: 600 13.5px var(--font); padding: 9px 6px; text-decoration: underline; text-underline-offset: 2px; }
+.ut-who { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 8px; }
+.ut table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0 12px; }
+.ut th, .ut td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid #ECE4D6; }
+.ut select { font: inherit; padding: 4px; }
+/* the task stays in view beside the phone, or under the console's menu */
+.ut-card { position: fixed; z-index: 80; top: 24px; left: calc(50% + 225px); width: min(270px, calc(50vw - 240px)); padding: 12px 16px 8px; background: #FFFDF8; border: 2px solid var(--t); border-radius: 18px; box-shadow: 0 8px 26px rgba(11,26,74,.22); }
+.ut-card .ut-small { margin: 4px 0 6px; font-size: 13px; }
+.ut-card .ut-btn { width: 100%; padding: 10px 8px; }
+.test-console .ut-card { top: auto; left: 8px; bottom: 8px; width: 200px; padding: 10px 12px 6px; font-size: 14.5px; }
+@media (max-width: 860px) { body:not(.test-console) .ut-card { top: auto; left: 8px; right: 8px; bottom: 74px; width: auto; } }

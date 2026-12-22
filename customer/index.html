@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burrowed - member app (mobile, 390 x 844)</title>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../shared/story.css">
+<link rel="stylesheet" href="../shared/usertest.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone" id="phone">
+    <div class="statusbar"><span id="clock">9:41</span><span class="sb-right">5G <svg width="22" height="11" viewBox="0 0 22 11"><rect x=".5" y=".5" width="18" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="13" height="7" rx="1.5" fill="currentColor"/><rect x="19.5" y="3.5" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span></div>
+    <div class="screen" id="screen"></div>
+    <nav class="tabbar" id="tabbar">
+      <a href="#/" data-tab="home"><span class="ico" data-icon="burrow"></span>Home</a>
+      <a href="#/communities" data-tab="communities"><span class="ico" data-icon="chats"></span>Communities<i id="unread" class="badge hidden"></i></a>
+      <a href="#/new" data-tab="new" class="post-tab"><span class="stone post-btn" data-icon="plus"></span>Post</a>
+      <a href="#/profile" data-tab="profile"><span class="ico" data-icon="mole"></span>Profile</a>
+    </nav>
+    <div class="toast hidden" id="toast"></div>
+    <div class="splash hidden" id="splash"></div>
+  </div>
+</div>
+<script src="../shared/data.js"></script>
+<script src="../shared/mole.js"></script>
+<script src="../shared/items.js"></script>
+<script src="../shared/medals.js"></script>
+<script src="../shared/demo-bar.js"></script>
+<script src="../shared/story.js"></script>
+<script src="../shared/usertest.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

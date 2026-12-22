@@ -1,0 +1,102 @@
+/* Burrowed design tokens, shared by every interface.
+   Look: clean, Apple-style for everyday parts; soft carved stone for buttons and character moments.
+   Full spec: docs/visual-style.md */
+:root {
+  /* blues: the main colour */
+  --navy: #1E3A8A;
+  --cobalt: #2563EB;
+  --periwinkle: #5B7FE8;
+  --pale: #A7C4F5;
+  --mist: #E6EEFC;
+  /* oranges: needs action, admin */
+  --burnt: #C2410C;
+  --tangerine: #F97316;
+  --apricot: #FDBA74;
+  /* yellows: trust, badges, admin */
+  --butter: #FFD166;
+  --cream: #FFF1C9;
+  /* neutrals */
+  --ink: #0B1A4A;
+  --slate: #6B7280;
+  --line: #E4E8F0;
+  --bg: #F7F9FC;
+  --card: #FFFFFF;
+
+  /* older names, kept so every screen picks up the new palette */
+  --muted: var(--slate);
+  --accent: var(--cobalt);
+  --accent-dark: var(--navy);
+  --accent-soft: var(--mist);
+  --warn: var(--burnt);
+  --warn-soft: #FFF4E8;
+  --danger: var(--burnt);
+  --danger-soft: #FDECE3;
+  --ok: #1E6B3C;
+  --ok-soft: #E6F5EC;
+
+  --radius: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* rounded display face: headings, titles, buttons, chips and tags, in both interfaces */
+  --display: "Arial Rounded MT Bold", "SF Pro Rounded", ui-rounded, "Nunito", "Varela Round", var(--font);
+  --shadow-soft: 0 1px 2px rgba(11,26,74,.06), 0 4px 14px rgba(11,26,74,.06);
+  --streak: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.018 0.2' numOctaves='3' seed='12'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='240' height='160' filter='url(%23n)'/></svg>");
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--cobalt); }
+.hidden { display: none !important; }
+
+/* ---------- soft carved stone ----------
+   Only for buttons and character moments (badges, trust marks, admin tools, mascot, empty states).
+   One solid piece: flat face, soft rounded edges, light from the top left, a faint chisel streak. */
+.stone {
+  --stone: var(--cobalt); --stone-ink: #fff;
+  position: relative; isolation: isolate; overflow: hidden;
+  background: var(--stone); color: var(--stone-ink);
+  border: 0; border-radius: 16px;
+  box-shadow:
+    inset 2px 3px 3px rgba(255,255,255,.32),
+    inset -2px -4px 6px rgba(11,26,74,.22),
+    0 3px 8px rgba(11,26,74,.16);
+  transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+}
+.stone::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--streak); background-size: 240px 160px;
+  mix-blend-mode: soft-light; opacity: .35;
+}
+button.stone:hover, a.stone:hover { filter: brightness(1.04); }
+button.stone:active, a.stone:active {
+  transform: translateY(1px);
+  box-shadow: inset 2px 3px 3px rgba(255,255,255,.22), inset -1px -2px 4px rgba(11,26,74,.25), 0 1px 3px rgba(11,26,74,.16);
+}
+button.stone:disabled { --stone: #C9D3E6; box-shadow: inset 1px 2px 2px rgba(255,255,255,.4); cursor: not-allowed; filter: none; transform: none; }
+.stone.peri { --stone: var(--periwinkle); }
+.stone.pale { --stone: var(--pale); --stone-ink: var(--ink); }
+.stone.mist { --stone: var(--mist); --stone-ink: var(--navy); }
+.stone.navy { --stone: var(--navy); }
+.stone.orange { --stone: var(--tangerine); }
+.stone.burnt { --stone: var(--burnt); }
+.stone.apricot { --stone: var(--apricot); --stone-ink: #5A2408; }
+.stone.butter { --stone: var(--butter); --stone-ink: #5A3D00; }
+.stone.cream { --stone: var(--cream); --stone-ink: #5A3D00; }
+/* a carved groove: a soft rounded dip, used to split a stone into areas */
+.groove { box-shadow: inset 0 2px 2px rgba(11,26,74,.18), inset 0 -1px 1px rgba(255,255,255,.35); border-radius: 99px; }
+
+/* Demo controls: not part of the product, only for walking through the story */
+.demo-bar {
+  position: fixed; right: 12px; bottom: 12px; z-index: 50;
+  background: #111827; color: #e5e7eb; border-radius: 12px; padding: 10px 12px;
+  font-size: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25); max-width: 440px;
+}
+.demo-bar b { color: #fff; font-weight: 600; }
+.demo-bar button, .demo-bar select {
+  background: #374151; color: #fff; border: 0; border-radius: 6px; padding: 5px 9px; font-size: 12px;
+}
+.demo-bar button:hover { background: #4b5563; }
+.demo-bar .tag { opacity: .7; }
+.demo-bar .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; width: 100%; }
